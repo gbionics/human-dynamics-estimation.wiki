@@ -6,7 +6,7 @@ Considering you followed the wiki on [network level setup](https://github.com/ro
 
 - On the windows machine, go to the desktop work space on which `yarpserver.exe --ros` is launched. Open three more windows power shell terminals and arrange them as in the image below
 
-![suitdevice-desktop](https://github.com/robotology/human-dynamics-estimation/blob/master/wiki-images/suitdevice-desktop.png)  
+[[images/iwear-devices/suitdevice-desktop.png]]
 
 - The first terminal on top left is where `yarpserver.exe --ros` is launched.
 
@@ -23,7 +23,7 @@ yarprobotinterface.ext --config xsens_windows_all_wrappers.xml
 
 - Before proceeding to data acquisition we need to calibrate the device. To achieve this, issue `calibrate` command on the rpc terminal. The resulting output will be as shown in the image below
 
-![suitcalibration](https://raw.githubusercontent.com/robotology/human-dynamics-estimation/master/wiki-images/suitcalibration.png)
+[[images/iwear-devices/suitcalibration.png]]
 
 - Be cautious about the configuration parameters like [default-calibration-type](https://github.com/robotology-playground/wearables/blob/aab0b79db716d51094f6f46e80947339e733bc60/conf/Xsens/xsens_windows_all_wrappers.xml#L18) while performing the calibration procedure. The user of the suit should be in the set mode (either `Tpose` or `Npose`) while calibrating the suit. Once the calibration is done successfully, the rpc terminal will display `Response: [ok]`
 
@@ -31,4 +31,4 @@ yarprobotinterface.ext --config xsens_windows_all_wrappers.xml
 
 - To verify if the wearable data is streamed correctly from the suit, move to the bottom terminal and read the wearable data yarp port by running `yarp read ... /XsensSuit/WearableData/data:o`. This will display the data acquired from the suit on the terminal as wearable data format as shown in the image below
 
-![suitdevicerunning](https://github.com/robotology/human-dynamics-estimation/blob/master/wiki-images/suitdevicerunning.png) 
+[[images/iwear-devices/suitdevicerunning.png]]
