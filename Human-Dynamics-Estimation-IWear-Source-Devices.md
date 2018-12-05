@@ -4,7 +4,7 @@ Considering you followed the wiki on [network level setup](https://github.com/ro
 
 [xsens-mvn](https://github.com/robotology-playground/xsens-mvn) repository provides the yarp drivers for the xsens mvn system. Ensure that the `CMAKE_INSTALL_PREFIX` is pointed to the install directory of your [robotology-superbuild](https://github.com/robotology/robotology-superbuild) installation. Once `xsens-mvn` is installed, the following steps will help to start a Xsens suit IWear device.
 
-- On the windows machine, go to the desktop work space on which `yarpserver.exe --ros` is launched. Open three more windows power shell terminals and arrange them as in the image below
+- On the windows machine, go to the desktop work space on which `yarpserver.exe --ros` is launched. Open three more windows power shell terminals and arrange them as shown in the image below
 
 [[images/iwear-devices/suitdevice-desktop.png]]
 
@@ -32,3 +32,36 @@ yarprobotinterface.ext --config xsens_windows_all_wrappers.xml
 - To verify if the wearable data is streamed correctly from the suit, move to the bottom terminal and read the wearable data yarp port by running `yarp read ... /XsensSuit/WearableData/data:o`. This will display the data acquired from the suit on the terminal as wearable data format as shown in the image below
 
 [[images/iwear-devices/suitdevicerunning.png]]
+
+### Running FTShoes IWear Device
+
+To use the FTShoes the user must have them properly configured and installed on the windows machine. The installation instructions are available [here](https://github.com/robotology-playground/forcetorque-yarp-devices/tree/master/ftShoe). Once, the shoes are properly installed and tested to check the output data using the [yarpscope](https://github.com/robotology-playground/forcetorque-yarp-devices/blob/master/ftShoe/conf/ftshoes_YarpScope.xml.txt), the following steps will help you to run the FTShoes Iwear device.
+
+- Go to a new windows desktop work space, open four windows power shell terminals and arrange them as shown in the image below
+
+[[images/iwear-devices/shoesdevice-desktop.png]]
+
+- The top two terminal are where we will launch the yarprobotinterface with the [config files](https://github.com/Yeshasvitvs/wearables/tree/feature/ICub-device-impl/conf/FTShoes) for the FTShoes IWear device.
+
+- So, on the top left terminal run
+
+`yarprobotinterface --config ftshoesleft_ianalogsensor_to_iwear.xml`
+
+- On the top right terminal run
+
+`yarprobotinterface --config ftshoesright_ianalogsensor_to_iwear.xml`
+
+- If the shoes IWear devices started correctly, both the terminals should display `[DEBUG]yarprobotinterface running happily` as shown in the image below
+
+[[images/iwear-devices/shoesdevicerunning.png]]
+
+- Now, you can read the wearable data ports from the should on the bottom terminals by running
+
+```
+yarp read ... /FTShoeLeft/WearableData/data:o
+yarp read ... /FTShoeRight/WearableData/data:o
+```
+
+**NOTE:** Pay attention to the usage of [useInSituCalibration](https://github.com/Yeshasvitvs/wearables/blob/f7035a62323aef46a2a232aa863a3c2f263236d0/conf/FTShoes/ftshoesleft_ianalogsensor_to_iwear.xml#L55) parameter in the configuration files while using the FTShoes.
+
+**TODO:** Update the link references for shoes configuration files from fork/branch to main/master after the [PR](https://github.com/robotology-playground/wearables/pull/16)
