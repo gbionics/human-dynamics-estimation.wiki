@@ -65,3 +65,23 @@ yarp read ... /FTShoeRight/WearableData/data:o
 **NOTE:** Pay attention to the usage of [useInSituCalibration](https://github.com/Yeshasvitvs/wearables/blob/f7035a62323aef46a2a232aa863a3c2f263236d0/conf/FTShoes/ftshoesleft_ianalogsensor_to_iwear.xml#L55) parameter in the configuration files while using the FTShoes.
 
 **TODO:** Update the link references for shoes configuration files from fork/branch to main/master after the [PR](https://github.com/robotology-playground/wearables/pull/16)
+
+### Running ICub IWear Device
+
+The experiments of physical Human-Robot Interaction (pHRI) uses both the human in xsens suit and the icub robot. In such cases the user has to launch the ICub Iwear device using the [configuration file](https://github.com/Yeshasvitvs/wearables/blob/feature/ICub-device-impl/conf/ICub/ICub.xml). Currently, this device streams the wrench data from the hands of the robot by reading the [whole body dynamics ports](https://github.com/Yeshasvitvs/wearables/blob/f7035a62323aef46a2a232aa863a3c2f263236d0/conf/ICub/ICub.xml#L6) defined in the configuration file. This device has been tested with icub in gazebo simulation. To start this device please follow the instructions below
+
+- On the linux machine open a new terminal and run
+
+`gazebo -slibgazebo_yarp_clock.so --verbose`
+
+- Spawn the icub model you need and then launch the default whole body dynamics by running
+
+`yarprobotinterface --config launch-wholebodydynamics.xml`
+
+- Now run yarprobotinterface with the [configuration file](https://github.com/Yeshasvitvs/wearables/blob/feature/ICub-device-impl/conf/ICub/ICub.xml)
+
+- This will open the `ICub` device and stream the wearable data for the icub robot through the yarp port `/ICub/WearableData/data:o`. Verify the data by reading this port
+
+`yarp read ... /ICub/WearableData/data:o`
+
+**TODO:** Update the link references for ICub device configuration file from fork/branch to main/master after the [PR](https://github.com/robotology-playground/wearables/pull/16)
