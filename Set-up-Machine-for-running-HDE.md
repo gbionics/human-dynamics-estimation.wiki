@@ -1,4 +1,5 @@
 This page describes the step to prepare a computer for running the software required for running Human Dynamic Estimation.
+**N.B.**: in order to have a complete installation of all the components it is required a `Windows` machine.
 
 The computer will be able to:
 - Control the **Xsens suit** (only `Windows`)
