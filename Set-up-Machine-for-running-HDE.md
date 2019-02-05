@@ -21,6 +21,58 @@ The more relevant required piece of software are the following, and the way to i
 
 the installation procedure uses the [**Robotology Superbuild**](https://github.com/robotology/robotology-superbuild), so it is strongly suggested to take a look at the robotology-superbuild installation [guidelines](https://github.com/robotology/robotology-superbuild#installation) which may be more updated.
 
+# Dependencies
+## Robotology
+The robotology software depends on several libraries as documented in [`robotology-superbuild\system-libraries`](https://github.com/robotology/robotology-superbuild#system-libraries).
+
+## Xsens (only for `Windows`)
+In order to run Xsens related software (used in [`wearables`](https://github.com/robotology-playground/wearables)), it is required to have installed the `xsensSDK` library.
+Once the `SDK` is installed, it is required to **add** to the `Path` the following directories
+(**N.B** the prefix of the following path can change depending on the version and the installation path chosen.):
+
+|Environment Variables||
+|--|--|
+|`Path`|`c:\Program Files\Xsens\MVN SDK 2018.0.3\SDK Files\rundeps`|
+||`c:\Program Files\Xsens\MVN SDK 2018.0.3\SDK Files\x64\lib\run`|
+||`c:\Program Files\Xsens\MVN SDK 2018.0.3\SDK Files\x64\lib\dev`|
+
+## USB-CAN 2
+Create a directory for storing the `USB-CAN 2` interface drivers:
+```
+cd $DEV
+mkdir thirdPartyPrograms
+cd thirdPartyPrograms
+mkdir CAN_driver
+cd CAN_driver
+```
+- Download the proper drivers from the ESD electronics [website](https://esd.eu/en/products/can-usb2). You need the following:
+  - `CAN_SDK` (the version could be different)
+  - `can_usb2` (the version could be different)
+- Store the files under `CAN_driver` directory. Run the application `CAN_SDK` to install `CAN SDK`.
+- Connect the `CAN-USB 2` interface device with the cable to the laptop and select the proper `can_usb2` directory.
+• `USB-CAN` should now be recognized.
+
+## ROS
+### Linux
+It can be installed by following the official guidelines at http://wiki.ros.org/ROS/Installation.
+
+### Windows
+`ROS` can be installed on Windows by following the [`ROSOnWindows guidelines`](https://ms-iot.github.io/ROSOnWindows/GettingStarted/Setup.html). 
+
+Once the installation is completed, there may be conflicts between dependency libraries installed for YARP (e.g. with `vcpkg`) and those installed by `ROS` (`ROS` installts its own dependencies), so it is necessary to sanitize the `Path` when using ros. One way to avoid this may be to use `ROS` libraries for `YARP` (as described in https://github.com/robotology/robotology-superbuild/issues/128#issuecomment-451023509), otherwise the following solution is:
+- create a `ROS` initialization script that removes `qt5` from the `Path` (up to now `qt5` is the only confilct that has been observed), and initialize `ROS` (avoid executing the `ROS` setup script `c:\opt\ros\melodic\x64\setup.bat`) every time. The content of the `.bat` file is:
+  ```
+  call "C:\Program Files (x86)\Microsoft Visual Studio\2017\Enterprise\Common7\Tools\VsDevCmd.bat" -arch=amd64 - 
+  host_arch=amd64
+  set path=%path:C:\Program Files\robotology\Qt-5.11.1_v14_x86_amd64\bin;=%
+  call "C:\opt\ros\melodic\x64\setup.bat"
+  ```
+- created a shortcut (e.g. in the `Desktop`) similary to what described in [`ROSOnWindows guidelines`](https://ms-iot.github.io/ROSOnWindows/GettingStarted/Setup.html), but with the following target: `C:\Windows\System32\cmd.exe /k "C:\Users\icub\dev\ros\setup\ROS-configure.bat`. This shortcut will then open a `Visual Studio Command Propmpt` in which execute `ROS Commands`.
+
+(the paths used in the above guidelines can change with a different configuration)
+
+For more information on how to use `YARP` with `ROS` check [`yarp_with_ros`](http://www.yarp.it/yarp_with_ros.html)
+
 # Installation
 ## robotology-superbuild
 (Refer to [`robotology-superbuild`](https://github.com/robotology/robotology-superbuild#superbuild-2) for more details)
