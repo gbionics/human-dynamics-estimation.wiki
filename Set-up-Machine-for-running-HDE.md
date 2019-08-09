@@ -35,6 +35,9 @@ Once the `SDK` is installed, it is required to **add** to the `Path` the followi
 |`Path`|`c:\Program Files\Xsens\MVN SDK 2018.0.3\SDK Files\rundeps`|
 ||`c:\Program Files\Xsens\MVN SDK 2018.0.3\SDK Files\x64\lib\run`|
 ||`c:\Program Files\Xsens\MVN SDK 2018.0.3\SDK Files\x64\lib\dev`|
+||`c:\Program Files\Xsens\MVN SDK 2018.0.3\SDK Files\x64\include`|
+||`c:\Program Files\Xsens\MVN SDK 2018.0.3\SDK Files\x64\lib`|
+
 
 ## USB-CAN 2
 Create a directory for storing the `USB-CAN 2` interface drivers:
@@ -46,11 +49,12 @@ mkdir CAN_driver
 cd CAN_driver
 ```
 - Download the proper drivers from the ESD electronics [website](https://esd.eu/en/products/can-usb2). You need the following:
-  - `CAN_SDK` (the version could be different)
-  - `can_usb2` (the version could be different)
-- Store the files under `CAN_driver` directory. Run the application `CAN_SDK` to install `CAN SDK`.
-- Connect the `CAN-USB 2` interface device with the cable to the laptop and select the proper `can_usb2` directory.
-• `USB-CAN` should now be recognized.
+  - `CAN_SDK_V620` (the version could be different)
+  - `can_usb2_win64_269` (the version could be different)
+- Store the files under `CAN_driver` directory. Run the application `CAN_SDK_V620` to install `CAN SDK` for windows.
+- Connect the `CAN-USB 2` interface device with the cable to the laptop. Open the `Windows Device Manager` application and select the unknown device. Select to update the driver and select `can_usb2_win64_269` directory. • `USB-CAN` should now be recognized and it will appear on Windows Device Manager application. Verify if the `CAN` is correctly identified in the `Window Device Manager`.
+
+- Add following value to `Path` environment variable: `C:\Program Files\ESD\CAN\SDK\lib`
 
 ## ROS
 ### Linux
