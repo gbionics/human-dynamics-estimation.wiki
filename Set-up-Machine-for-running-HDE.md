@@ -26,7 +26,7 @@ the installation procedure uses the [**Robotology Superbuild**](https://github.c
 The robotology software depends on several libraries as documented in [`robotology-superbuild\system-libraries`](https://github.com/robotology/robotology-superbuild#system-libraries).
 
 ## Xsens (only for `Windows`)
-In order to run Xsens related software (used in [`wearables`](https://github.com/robotology-playground/wearables)), it is required to have installed the `xsensSDK` library.
+In order to run Xsens related software (used in [`wearables`](https://github.com/robotology-playground/wearables)), it is required to have installed the `xsens MVN SDK 2018.0.3` library provided by Xsens (https://www.xsens.com).
 Once the `SDK` is installed, it is required to **add** to the `Path` the following directories
 (**N.B** the prefix of the following path can change depending on the version and the installation path chosen.):
 
