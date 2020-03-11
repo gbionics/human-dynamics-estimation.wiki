@@ -24,7 +24,7 @@ yarprobotstatepublisher --period 0.0001 --name-prefix iCub --tf-prefix /iCub/ --
 
 The key arguments here are `tf-prefix` which will be the prefix of all the transforms, `model` which is the urdf file to be loaded, and `jointstates-topic` which is the rostopic that contains the joint positions information. After running `yarprobotstatepublisher`, run the command `rostopic echo /tf` to see if the transforms `tfs` are streamed correctly for rviz visualization
 
-- Finally, launch ros rviz tool by running a launch file. The launch file corresponding to the retargeting demo to icub robot is stored [here](https://github.com/robotology/human-dynamics-estimation/blob/master/conf/ros/launch/iCubRviz.launch)
+- Finally, launch ros rviz tool by running a launch file. The launch file corresponding to the retargeting demo to icub robot is stored [here](https://github.com/robotology/human-dynamics-estimation/blob/master/conf/ros/launch/iCubRviz.launch). To launch rviz, run `roslaunch HDERviz iCubRviz.launch`
 
 - If you need to run the demo on the **real icub robot**, include the `robot_position_controller` device that is [commented out](https://github.com/robotology/human-dynamics-estimation/blob/master/conf/xml/RobotStateProvider_iCub.xml#L143) in `RobotStateProvider_iCub.xml` config file. 
 
@@ -40,3 +40,11 @@ Technically, we can run the human motion retargeting demo to multiple robot mode
 ### Running Dynamics Estimation Demo
 
 - The `yarprobotinterface` configuration file needed to run human dynamics estiamtion file is [Human.xml](https://github.com/robotology/human-dynamics-estimation/blob/master/conf/xml/Human.xml)
+
+- Launch `yarprobotstatepublisher` by running the following command 
+
+```
+
+yarprobotstatepublisher --period 0.0001 --name-prefix Human --tf-prefix /Human/ --model humanSubject01_66dof.urdf --reduced-model true --base-frame Pelvis --jointstates-topic "/Human/joint_states"
+
+```
