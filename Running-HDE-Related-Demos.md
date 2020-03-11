@@ -50,3 +50,11 @@ yarprobotstatepublisher --period 0.0001 --name-prefix Human --tf-prefix /Human/ 
 ```
 
 - The launch file related to rviz visualization is [HDERviz.launch](https://github.com/robotology/human-dynamics-estimation/blob/master/conf/ros/launch/HDERviz.launch). To launch rviz visualization, run `roslaunch HDERviz HDERviz.launch`
+
+**NOTE:** Ensure that the urdf model used is consistent at all the states i.e.
+
+- model parameter passed to various devices in the `Human.xml` configuration file
+- model passed to the argument of `yarprobotstatepublisher`
+- [model used in rviz launch file](https://github.com/robotology/human-dynamics-estimation/blob/master/conf/ros/launch/HDERviz.launch#L7)
+
+This will result in a stable human model visualization, with clear connections between the links of the model.
