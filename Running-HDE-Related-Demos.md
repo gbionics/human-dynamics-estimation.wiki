@@ -57,4 +57,4 @@ yarprobotstatepublisher --period 0.0001 --name-prefix Human --tf-prefix /Human/ 
 - model passed to the argument of `yarprobotstatepublisher`
 - [model used in rviz launch file](https://github.com/robotology/human-dynamics-estimation/blob/master/conf/ros/launch/HDERviz.launch#L7)
 
-This will result in a stable human model visualization, with clear connections between the links of the model. Also, ensure that the xsens suit 
+This will result in a stable human model visualization, with clear connections between the links of the model. Also, ensure that the [xsens suit wearable device](https://github.com/robotology/human-dynamics-estimation/wiki/Human-Dynamics-Estimation-IWear-Source-Devices#running-xsens-suit-iwear-device) is launched correctly with the measurements of the human subject as documented [here](https://github.com/robotology/human-gazebo#human-gazebo)
