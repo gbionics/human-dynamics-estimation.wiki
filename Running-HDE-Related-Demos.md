@@ -48,3 +48,5 @@ Technically, we can run the human motion retargeting demo to multiple robot mode
 yarprobotstatepublisher --period 0.0001 --name-prefix Human --tf-prefix /Human/ --model humanSubject01_66dof.urdf --reduced-model true --base-frame Pelvis --jointstates-topic "/Human/joint_states"
 
 ```
+
+- The launch file related to rviz visualization is [HDERviz.launch](https://github.com/robotology/human-dynamics-estimation/blob/master/conf/ros/launch/HDERviz.launch). To launch rviz visualization, run `roslaunch HDERviz HDERviz.launch`
