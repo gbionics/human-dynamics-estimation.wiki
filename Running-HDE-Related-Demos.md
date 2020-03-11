@@ -27,3 +27,10 @@ The key arguments here are `tf-prefix` which will be the prefix of all the trans
 - Finally, launch ros rviz tool by running a launch file. The launch file corresponding to the retargeting demo to icub robot is stored [here](https://github.com/robotology/human-dynamics-estimation/blob/master/conf/ros/launch/iCubRviz.launch)
 
 - If you need to run the demo on the **real icub robot**, include the `robot_position_controller` device that is [commented out](https://github.com/robotology/human-dynamics-estimation/blob/master/conf/xml/RobotStateProvider_iCub.xml#L143) in `RobotStateProvider_iCub.xml` config file. 
+
+#### Retargeting with multiple robots
+
+Technically, we can run the human motion retargeting demo to multiple robot models. [retargeting-robot-models](https://github.com/dic-iit/retargeting-robot-models) contains the [robot models](https://github.com/dic-iit/retargeting-robot-models/tree/master/robots) we tested the retargeting demos in rviz. To run the retargeting demo with multiple robots, one has to run multiple configuration files along with multiple `yarprobotstatepublisher` instances. This can quickly become confusing and error prone. So, we made it easy by creating shell scripts that needs to be run once. 
+
+- [retargeting-yarprobotinterface.sh](https://github.com/dic-iit/retargeting-robot-models/blob/master/retargeting-shell-scripts/retargeting-yarprobotinterface.sh)
+- [retargeting-yarprobotstatepublisher.sh](https://github.com/dic-iit/retargeting-robot-models/blob/master/retargeting-shell-scripts/retargeting-yarprobotstatepublisher.sh)
