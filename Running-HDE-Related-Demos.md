@@ -34,3 +34,5 @@ Technically, we can run the human motion retargeting demo to multiple robot mode
 
 - [retargeting-yarprobotinterface.sh](https://github.com/dic-iit/retargeting-robot-models/blob/master/retargeting-shell-scripts/retargeting-yarprobotinterface.sh)
 - [retargeting-yarprobotstatepublisher.sh](https://github.com/dic-iit/retargeting-robot-models/blob/master/retargeting-shell-scripts/retargeting-yarprobotstatepublisher.sh)
+
+**NOTE:** Ensure that the [retargeting-robot-models](https://github.com/dic-iit/retargeting-robot-models) repo is correctly configured and installed on the machine on which the demo is to be run. 
