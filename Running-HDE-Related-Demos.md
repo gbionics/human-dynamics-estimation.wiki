@@ -28,7 +28,7 @@ The key arguments here are `tf-prefix` which will be the prefix of all the trans
 
 - If you need to run the demo on the **real icub robot**, include the `robot_position_controller` device that is [commented out](https://github.com/robotology/human-dynamics-estimation/blob/master/conf/xml/RobotStateProvider_iCub.xml#L143) in `RobotStateProvider_iCub.xml` config file. 
 
-#### Retargeting with multiple robots
+#### Retargeting with multiple robots in simulation
 
 Technically, we can run the human motion retargeting demo to multiple robot models. [retargeting-robot-models](https://github.com/dic-iit/retargeting-robot-models) contains the [robot models](https://github.com/dic-iit/retargeting-robot-models/tree/master/robots) we tested the retargeting demos in rviz. To run the retargeting demo with multiple robots, one has to run multiple configuration files along with multiple `yarprobotstatepublisher` instances. This can quickly become confusing and error prone. So, we made it easy by creating shell scripts that needs to be run once. 
 
@@ -36,6 +36,9 @@ Technically, we can run the human motion retargeting demo to multiple robot mode
 - [retargeting-yarprobotstatepublisher.sh](https://github.com/dic-iit/retargeting-robot-models/blob/master/retargeting-shell-scripts/retargeting-yarprobotstatepublisher.sh)
 
 **NOTE:** Ensure that the [retargeting-robot-models](https://github.com/dic-iit/retargeting-robot-models) repo is correctly configured and installed on the machine on which the demo is to be run. 
+
+### Running Robot Retargeting on the Pole
+To run the demo, there are two application files in the `yarpmanager` to run. After calibrating the suit and streaming the data of the human, first, run the `Xsens Retargeting Visualization` application to visualize the retargeting results with rviz visualization. If everything works fine, stop all the processes in this application, and run the `Xsens Retargeting Position Control Pole` `yarpmanager` application. At this moment, the robot will imitate the human motion in all the joints (except the hand fingers).
 
 ### Running Dynamics Estimation Demo
 
