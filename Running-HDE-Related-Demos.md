@@ -38,7 +38,7 @@ Technically, we can run the human motion retargeting demo to multiple robot mode
 **NOTE:** Ensure that the [retargeting-robot-models](https://github.com/dic-iit/retargeting-robot-models) repo is correctly configured and installed on the machine on which the demo is to be run. 
 
 ### Running Robot Retargeting on the Pole
-To run the demo, there are two application files in the `yarpmanager` to run. After calibrating the suit and streaming the data of the human, first, run the `Xsens Retargeting Visualization` application to visualize the retargeting results with rviz visualization. If everything works fine, stop all the processes in this application, and run the `Xsens Retargeting Position Control Pole` `yarpmanager` application. At this moment, the robot will imitate the human motion in all the joints (except the hand fingers).
+To run the demo, there are two application files in the `yarpmanager` to run. After calibrating the suit and streaming the data of the human, first, run the [`Xsens Retargeting Visualization`](https://github.com/robotology/human-dynamics-estimation/blob/devel/conf/xml/applications/XsensRetargetingVisualization.xml) application to visualize the retargeting results with rviz visualization. If everything works fine, stop all the processes in this application, and run the [`Xsens Retargeting Position Control Pole`](https://github.com/robotology/human-dynamics-estimation/blob/devel/conf/xml/applications/XsensRetargetingPositionControlPole.xml) `yarpmanager` application. At this moment, the robot will imitate the human motion in all the joints (except the hand fingers).
 
 ### Running Dynamics Estimation Demo
 
