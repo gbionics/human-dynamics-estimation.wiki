@@ -48,7 +48,7 @@ cd thirdPartyPrograms
 mkdir CAN_driver
 cd CAN_driver
 ```
-- Download the proper drivers from the ESD electronics [website](https://esd.eu/en/products/can-usb2). You need the following:
+- Before proceeding, check if you have the availability of the proper drivers from the [ESD electronic](https://esd.eu/en/products/can-usb2) that are shipped with the can-usb2 device. You should have the following two files:
   - `CAN_SDK_V620` (the version could be different)
   - `can_usb2_win64_269` (the version could be different)
 - Store the files under `CAN_driver` directory. Run the application `CAN_SDK_V620` to install `CAN SDK` for windows.
