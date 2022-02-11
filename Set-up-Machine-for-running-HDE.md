@@ -94,6 +94,7 @@ For more information on how to use `YARP` with `ROS` check [`yarp_with_ros`](htt
   |`SOURCE CODE:`|`$DEV/robotology-superbuild`|
   |`BUILD IN:`|`$DEV/robotology-superbuild/build`|
   |`ROBOTOLOGY_ENABLE_DYNAMICS`|`true`|
+  |`ROBOTOLOGY_USES_XSENS_MVN_SDK `|`true`|
   |`CMAKE_INSTALL_PREFIX`|`$DEV/robotology-superbuild/build/install`|
 
 - **build**:
